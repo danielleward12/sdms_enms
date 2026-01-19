@@ -1,0 +1,15 @@
+---
+title: "day 4"
+format: html
+editor: visual
+---
+
+```{r}
+# [day 4]
+install.packages("plotmo")
+install.packages("mop")
+install.packages("spaa")
+install.packages("SSDM")
+```
+
+

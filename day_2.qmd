@@ -1,0 +1,16 @@
+---
+title: "day 2"
+format: html
+editor: visual
+---
+
+```{r}
+install.packages("collinear")
+install.packages("predicts")
+install.packages("maxnet")
+install.packages("gam")
+# install.packages("gbm")  # library(gbm) now prompts users to switch to:
+devtools::install_github("gbm-developers/gbm3")
+install.packages("randomForest")
+install.packages("corrplot")
+```

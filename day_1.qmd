@@ -1,0 +1,20 @@
+---
+title: "day 1"
+format: revealjs
+editor: visual
+---
+
+```{r}
+install.packages("terra")
+install.packages("tidyterra") 
+install.packages("geodata")
+install.packages("jsonlite")  # required by geodata::sp_occurrence
+install.packages("modEvA")
+install.packages("fuzzySim")
+```
+
+
+```{r}
+library()
+```
+
