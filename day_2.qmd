@@ -14,3 +14,62 @@ devtools::install_github("gbm-developers/gbm3")
 install.packages("randomForest")
 install.packages("corrplot")
 ```
+
+Absences - you should generally use up to 10 times the number of presences as long as it's within the area a species could occupy.
+
+presence-only method - herbarium records for eg
+
+presence absence models - observations not truly present or absent species, binary response 
+
+presence background - presence against the entire study area, they look at which subset of the environment conditions are occupied by the species. these penalize absences less than presence background methods (although this penality can be removed)
+
+species occurrence data - imperfect detection is okay as long as it reflects lower occurrence frequency rather than bias in survey effort 
+
+define the model region - increasing extent or increasing resolution will both affect the predictions 
+- minimum convex polygon is no longer recommended
+- countries/regions with data
+- buffer around presence points (should depend on species dispersal capcity / time and species survey distribution like a range map)
+- at very high resolution, behavioral interactions can override environmental affinity
+
+occurrence points and predictor variables should have matching resolutions 
+
+niche modeling spans a spectrum from fundamental to occupied which correspond to a spectrum from mechanism to occupied models these models depend on your data and aim 
+
+presence only methods use only environmental values of presence sites 
+- envelope based (eg Bioclim) - draw a rectangle around species presences in environmental space 
+- environmental distance 
+
+presence/absence - works like null model - maxent is most common and can fit non linear responses (called feature classes). the default parameters from maxent are often not appropriate for most sp. maxent is basically a glm
+
+GLMs were some of the first methods for SDMs
+
+general linear models - linear relationship between 2 continuous variables 
+
+generalized linear models - linear relationship with a non-continuous variable (eg binary) which applied a link function to the data. (with binary data it transforms the straight line into a curved line which better describes the 0/1 binary response variables)
+
+environmental suitability (which is what maxent primarily does) is different from presence probability 
+
+favorability - prevalence-independent probability - it doesnt look at the presence/absence ratio. its the probability of the sp being present independent of how prevalent it is (neither rare nor common), its kind of like suitability. maxent finds this
+
+presence probability - likelihood of finding the species (not maxent)
+
+decision-based tree methods - 
+- random forests - average of trees based on random subsets of observations and variables (make independent trees and find average of them all). by design, random forest models overfit the data (it fits it too well - high predictive values to the presence cells but very low right next to that cell if its absent), the caret package helps with this 
+- bayesian additive regression trees - uses previous prediction residuals 
+
+selection of variables
+- look for multicollinearity (correlations or Variance Inflation Factor (VIF))
+- could also look at stepwise selection (like significance or AIC)
+- could also look at type one error (bonferroni correction and false discovery rate)
+
+- just look at variables to see if they have weird artifacts
+
+
+- you can compare model predictions with a correlation plot or PCA
+of predictions of methods. the vectors should all point to the same direction and be the same length if they are similar 
+
+
+
+
+
+

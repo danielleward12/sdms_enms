@@ -10,11 +10,70 @@ install.packages("tidyterra")
 install.packages("geodata")
 install.packages("jsonlite")  # required by geodata::sp_occurrence
 install.packages("modEvA")
-install.packages("fuzzySim")
+install.packages("fuzzySim") #helps clean coordinate from common errors (if uncertainty is too large or it says 0,0 because locality is unknown)
 ```
 
+### Notes from lecture
 
-```{r}
-library()
-```
+types of models
+
+1.  mechanistic (explanatory)
+2.  correlative (predictive) 2a. ecological - local scale, data from individuals, own field survey, helps with habitat selection 2b. macroecological - regional scale, species data, mix of survey designs, helps with geographic distributions. require occurrence data over different habitats
+
+smds and enms use recorded distributions + predictor variables and find predicated (potential) distributions
+
+niches are the habitat that a species occupies as well as its functional role in the trophic and environmental gradients (how an organism is constrained by abiotic and biotic variables)
+
+niche types - fundamental - suitable abiotic conditions - potential - available fundamental niche - realized niche - with suitable biotic interactions - occupied - accessible areas
+
+BSM - biotic, abiotic, movemenet (adequate neighbors, adequate environment, adequate accessibility)
+
+niche vs distribution
+- dispersal limitation can cause a mismatch in overlap between niche and distribution
+- source-sink dynamics can also cause a mismatch
+
+
+difference between SDMs and ENMS is that SDMs describe the geographic range and ENMs describe the environmental range but they are the same models
+
+assumptions of SDMs and ENMs
+- equilibrium
+- adequate sampling
+- niche conservation through time 
+
+
+measures of confidence
+- use a bunch of different models and measure the variance between these models 
+
+
+data types
+- gridded data (grid cells)
+- range maps (polygons)
+- point occurrences (x, y occurrences)
+
+point occurrences may be overly precise relative to how accurate they area (e.g. if you record something in yosemite, GBIF will place a point in the center of yosemite). many points are actually the centers of grids. you can tell if you see regular spacing between points on a map
+
+better to use lower precision and higher accuracy than higher precision lower accuracy
+
+spatial bias is a big issue 
+ways to deal with it - exclude under-surveyed regions, spatial thinning to more homogenous resolution, target-group background where other sp. have been sampled
+
+data sources - 
+1. GBIF
+2. iNat
+
+geodata has function for downloading data from GBIF
+
+steps for basic modeling with data from R
+
+1. download GBIF data from R and define sp.
+2. define geographical extent so its not the whole world
+3. plot occurrences 
+4. clean data (remove duplicates, missing coordinates, etc.)
+
+categorical variables are more difficult to work with than continuous - try to use target encoding or convert classes to proportions or mean distances rather than classes (instead of this is forest and this is farmland, you should do distance from forest or farmland)
+
+dont use predictor pixels finer than the points between your occurrences - aggregate the variables so its spatial resolution matches your sp. data
+
+
+
 

@@ -10,7 +10,3 @@ if (!("ggplot2" %in% installed.packages())) install.packages("ggplot2")  # requi
 install.packages("blockCV")
 install.packages("automap")  # required by blockCV::cv_spatial_autocor()
 ```
-
-
-
-
